@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Metaetiquetas SEO y Open Graph -->
+    <title>5 Años Juntos | Estefany & Kevin</title>
+    <meta name="description" content="Una celebración interactiva de nuestros cinco años de amor, recuerdos y sueños.">
+    <meta property="og:title" content="5 Años Juntos | Estefany & Kevin">
+    <meta property="og:description" content="Explora nuestra historia de amor a través de una línea de tiempo interactiva, galería de recuerdos y más.">
+    <meta property="og:image" content="https://placehold.co/1200x630/7B1E3A/FFF8E7?text=A%26B">
+    <meta property="og:url" content="#">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon (SVG) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Estilos personalizados y configuración de Tailwind */
+        :root {
+            --vino: #7B1E3A;
+            --rosa: #FADDE1;
+            --marfil: #FFF8E7;
+            --dorado: #D4AF37;
+            --carbon: #1E1E1E;
+            --carbon-light: #333333;
+        }
+        
+        /* Modo Claro (default) */
+        body {
+            background-color: var(--marfil);
+            color: var(--carbon);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        /* Modo Oscuro */
+        html.dark body {
+            background-color: var(--carbon);
+            color: var(--marfil);
+        }
+
+        .font-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .font-body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Efecto Parallax en Hero */
+        .hero-section {
+            background-image: url('https://placehold.co/1920x1080/FADDE1/7B1E3A?text=Recuerdos');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Estilos de la línea de tiempo */
+        .timeline-item {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .timeline-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--rosa);
+        }
+        html.dark .timeline-line {
+            background-color: var(--carbon-light);
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--vino);
+            border: 4px solid var(--marfil);
+        }
+        html.dark .timeline-dot {
+            border-color: var(--carbon);
+        }
+
+        /* Estilo del carrusel */
+        .carousel-item {
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .carousel-item.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Confeti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: var(--dorado);
+            border-radius: 50%;
+            opacity: 0;
+            animation: fall 5s linear forwards;
+            z-index: 9998;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Partícula de Fuegos Artificiales */
+        .firework-particle {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 1;
+            transform: translate(0, 0);
+            transition: transform 1s cubic-bezier(0.215, 0.610, 0.355, 1), opacity 1s linear;
+        }
+
+        /* Lightbox */
+        #lightbox {
+            z-index: 1000;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Foco visible para accesibilidad */
+        :focus-visible {
+            outline: 3px solid var(--dorado);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+        
+    </style>
+</head>
+<body class="font-body overflow-x-hidden">
+
+    <!-- === HERO === -->
+    <section class="hero-section h-screen flex flex-col items-center justify-center text-center text-white relative">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative z-10 p-4">
+            <h1 class="font-title text-5xl md:text-8xl font-bold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">5 Años de Estefany y Kevin</h1>
+            <p class="font-body text-lg md:text-2xl mt-4">20 de Octubre, 2021 - Un dia en el que pudo no haber pasado nada</p>
+            <p class="font-body text-xl md:text-3xl mt-2 italic">"Cinco años, mil recuerdos, un mismo destino"</p>
+            <a href="#counter" class="mt-8 inline-block bg-vino dark:bg-dorado dark:text-carbon text-white font-bold py-3 px-8 rounded-full text-lg transition-transform duration-300 hover:scale-110">
+                Ver nuestra historia
+            </a>
+        </div>
+    </section>
+
+    <!-- === CONTADOR === -->
+    <section id="counter" class="py-20 bg-marfil dark:bg-carbon text-center">
+        <div class="container mx-auto px-4">
+            <h2 id="counter-title" class="font-title text-4xl md:text-5xl font-bold text-vino dark:text-dorado mb-8">Un contador algo exacto jsjs😅👌</h2>
+            <div id="countdown-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 max-w-6xl mx-auto">
+                <!-- Los valores se inyectarán aquí con JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- === LÍNEA DE TIEMPO === -->
+    <section id="timeline" class="py-20 relative bg-marfil dark:bg-carbon">
+        <div class="container mx-auto px-4">
+            <h2 class="font-title text-4xl md:text-5xl font-bold text-vino dark:text-dorado text-center mb-16">Algunos de nuestros recuerdos</h2>
+            <div class="relative max-w-4xl mx-auto">
+                <div class="timeline-line hidden md:block"></div>
+                <!-- Hito 1 -->
+                <div class="timeline-item mb-12 md:flex md:justify-between items-center w-full">
+                    <div class="md:w-5/12">
+                        <img loading="lazy" src="Img/1.jpg" alt="Ilustración del primer encuentro" class="rounded-lg shadow-xl w-full">
+                    </div>
+                    <div class="timeline-dot hidden md:block" style="top: 50%; transform: translate(-50%, -50%);"></div>
+                    <div class="md:w-5/12 mt-4 md:mt-0">
+                        <h3 class="font-title text-3xl font-bold text-vino dark:text-dorado">El Comienzo</h3>
+                        <p class="text-lg font-semibold text-gray-600 dark:text-gray-400">20 de Octubre, 2020</p>
+                        <p class="mt-2 text-base">Donde todo empezó. 🌙
+                        Una conversación casual, casi sin intención, un momento en el que ni el uno ni el otro buscaba nada, se transformó en el primer capítulo de algo que ninguno de los dos esperaba, 
+                        pero que ambos necesitábamos. Las palabras fluyeron con una naturalidad que solo ocurre cuando el destino decide intervenir.
+                        No hubo silencios incómodos, solo miradas que decían más que cualquier frase. En ese instante lo supimos no era solo una simple una coincidencia, 
+                        sino que era el inicio de una historia que prometía quedarse. Una conexión tan pura, tan sincera, que desde el primer momento se sintió como hogar.</p>
+                    </div>
+                </div>
+                <!-- Hito 2 -->
+                <div class="timeline-item mb-12 md:flex md:flex-row-reverse md:justify-between items-center w-full">
+                    <div class="md:w-5/12">
+                        <img loading="lazy" src="Img/2.jpg" alt="Foto de un paisaje de viaje" class="rounded-lg shadow-xl w-full">
+                    </div>
+                    <div class="timeline-dot hidden md:block" style="top: 50%; transform: translate(-50%, -50%);"></div>
+                    <div class="md:w-5/12 mt-4 md:mt-0">
+                        <h3 class="font-title text-3xl font-bold text-vino dark:text-dorado">Nuestra Primera Aventura</h3>
+                        <p class="text-lg font-semibold text-gray-600 dark:text-gray-400">-------------------------------------</p>
+                        <p class="mt-2 text-base">El primer viaje que hicimos juntos fue una experiencia que nos permitió conocernos de verdad. Entre risas, pequeñas discusiones y momentos espontáneos, 
+                        descubrimos que la mejor compañía éramos nosotros mismos. Cada lugar que visitamos se volvió especial porque estábamos juntos, y hasta los detalles más simples como buscar dónde 
+                        comer o perdernos por un rato se convirtieron en anécdotas que recordamos con cariño. Fueron momentos donde entendimos que compartir tiempo, cansancio y alegría nos unía más, y que 
+                        esos recuerdos quedarían guardados como una parte importante de nuestra historia.</p>
+                    </div>
+                </div>
+                <!-- Hito 3 -->
+                <div class="timeline-item mb-12 md:flex md:justify-between items-center w-full">
+                     <div class="md:w-5/12">
+                        <img loading="lazy" src="Img/3.jpg" alt="Ilustración de una casa acogedora" class="rounded-lg shadow-xl w-full">
+                    </div>
+                    <div class="timeline-dot hidden md:block" style="top: 50%; transform: translate(-50%, -50%);"></div>
+                    <div class="md:w-5/12 mt-4 md:mt-0">
+                        <h3 class="font-title text-3xl font-bold text-vino dark:text-dorado">Nuestro Propio Rincón</h3>
+                        <p class="text-lg font-semibold text-gray-600 dark:text-gray-400">-----------------------------------</p>
+                        <p class="mt-2 text-base">Poco a poco, cada espacio empezó a reflejar una parte de nosotros: las risas en la cocina, las charlas interminables en el sofá, los planes que nacen entre tazas de café 
+                        y los silencios que también dicen mucho. Aprendimos a compartir rutinas, a apoyarnos en los días difíciles y a celebrar juntos los pequeños logros. Cada rincón tiene una historia, una huella de lo 
+                        que somos, y con el tiempo entendimos que el verdadero hogar no está en las paredes, sino en el amor y la compañía que le dan vida cada día.</p>
+                    </div>
+                </div>
+                <!-- Hito 4 -->
+                <div class="timeline-item mb-12 md:flex md:flex-row-reverse md:justify-between items-center w-full">
+                    <div class="md:w-5/12">
+                        <img loading="lazy" src="Img/4.jpg" alt="Foto de un logro personal" class="rounded-lg shadow-xl w-full">
+                    </div>
+                    <div class="timeline-dot hidden md:block" style="top: 50%; transform: translate(-50%, -50%);"></div>
+                    <div class="md:w-5/12 mt-4 md:mt-0">
+                        <h3 class="font-title text-3xl font-bold text-vino dark:text-dorado">Creciendo Juntos</h3>
+                        <p class="text-lg font-semibold text-gray-600 dark:text-gray-400">-------------------------</p>
+                        <p class="mt-2 text-base">Hemos celebrado nuestros logros, grandes y pequeños, con la misma emoción con la que enfrentamos los desafíos que se cruzaron en nuestro camino. 
+                        No todo ha sido fácil, pero cada dificultad nos enseñó a apoyarnos, a confiar y a encontrar soluciones juntos. Aprendimos que no se trata solo de avanzar, sino de hacerlo de la mano, 
+                        entendiendo que nuestras diferencias también nos complementan. Cada paso, cada caída y cada victoria nos ha hecho más fuertes, no solo como individuos, sino como equipo. Crecer juntos 
+                        se ha convertido en nuestra mayor conquista, y mirar atrás solo confirma cuánto hemos construido y cuánto más podemos lograr unidos.</p>
+                    </div>
+                </div>
+                 <!-- Hito 5 -->
+                 <div class="timeline-item md:flex md:justify-between items-center w-full">
+                    <div class="md:w-5/12">
+                       <img loading="lazy" src="Img/5.jpg" alt="Ilustración de una pareja mirando el horizonte" class="rounded-lg shadow-xl w-full">
+                   </div>
+                   <div class="timeline-dot hidden md:block" style="top: 50%; transform: translate(-50%, -50%);"></div>
+                   <div class="md:w-5/12 mt-4 md:mt-0">
+                       <h3 class="font-title text-3xl font-bold text-vino dark:text-dorado">Hoy y Siempre</h3>
+                       <p class="text-lg font-semibold text-gray-600 dark:text-gray-400">20 de Octubre, 2025</p>
+                       <p class="mt-2 text-base">Cinco años después, nuestro amor sigue creciendo con la misma fuerza, pero con una madurez que solo el tiempo y las experiencias compartidas pueden dar. 
+                        Hemos aprendido a escucharnos, a cuidarnos y a valorar cada detalle que hace especial nuestra historia. Mirar atrás nos llena de orgullo, porque todo lo que somos hoy es fruto de
+                        paciencia, respeto y cariño verdadero. Y ahora, con todo lo vivido, estamos listos para seguir construyendo el futuro, escribir nuevos capítulos, y continuar esta historia que 
+                        comenzó como una casualidad, pero que hoy es una de las certezas más lindas de nuestra vida.</p>
+                   </div>
+               </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === GALERÍA === -->
+    <section id="gallery" class="py-20 bg-rosa dark:bg-carbon-light">
+        <div class="container mx-auto px-4">
+            <h2 class="font-title text-4xl md:text-5xl font-bold text-vino dark:text-dorado text-center mb-12">Galería de Recuerdos</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Las imágenes se pueden agregar aquí -->
+                <img loading="lazy" src="Img/r1.jpg" alt="Recuerdo de viaje 1" class="gallery-item rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-xl w-full h-full object-cover">
+                <img loading="lazy" src="Img/r2.jpg" alt="Recuerdo de familia" class="gallery-item rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-xl w-full h-full object-cover col-span-1 row-span-2">
+                <img loading="lazy" src="Img/r3.jpg" alt="Recuerdo de un momento especial" class="gallery-item rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-xl w-full h-full object-cover">
+                <img loading="lazy" src="Img/r4.jpg" alt="Recuerdo de risas" class="gallery-item rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-xl w-full h-full object-cover">
+                <img loading="lazy" src="Img/r5.jpg" alt="Recuerdo de aventura" class="gallery-item rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-xl w-full h-full object-cover">
+                <img loading="lazy" src="Img/r6.jpg" alt="Recuerdo de viaje 2" class="gallery-item rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-xl w-full h-full object-cover col-span-1 row-span-2">
+                <img loading="lazy" src="Img/r7.jpg" alt="Recuerdo en el hogar" class="gallery-item rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-xl w-full h-full object-cover">
+                <img loading="lazy" src="Img/r8.jpg" alt="Recuerdo de celebración" class="gallery-item rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-xl w-full h-full object-cover">
+                <img loading="lazy" src="Img/r9.jpg" alt="Recuerdo de celebración" class="gallery-item rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-xl w-full h-full object-cover">
+                <img loading="lazy" src="Img/r10.jpg" alt="Recuerdo de celebración" class="gallery-item rounded-lg shadow-md cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-xl w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 bg-black/80 items-center justify-center hidden p-4">
+        <img id="lightbox-img" src="" alt="Vista ampliada de recuerdo" class="max-w-full max-h-full rounded-lg">
+        <button id="lightbox-close" class="absolute top-4 right-4 text-white text-4xl font-bold">&times;</button>
+    </div>
+
+    <!-- === CITAS Y PROMESAS === -->
+    <section id="quotes" class="py-20 bg-marfil dark:bg-carbon">
+        <div class="container mx-auto px-4 text-center max-w-3xl">
+            <div id="carousel">
+                <div class="carousel-item active">
+                    <p class="font-title text-3xl md:text-4xl italic">"Eres mi hoy y todos mis mañanas."</p>
+                    <p class="mt-4 font-semibold">- Cita Romántica</p>
+                </div>
+                <div class="carousel-item">
+                    <p class="font-title text-3xl md:text-4xl italic">"Prometo seguir eligiéndote cada día, en cada vida."</p>
+                    <p class="mt-4 font-semibold">- Promesa de Futuro</p>
+                </div>
+                <div class="carousel-item">
+                    <p class="font-title text-3xl md:text-4xl italic">"Contigo, cada momento es mi favorito."</p>
+                    <p class="mt-4 font-semibold">- Cita Romántica</p>
+                </div>
+                 <div class="carousel-item">
+                    <p class="font-title text-3xl md:text-4xl italic">"Mi promesa es construir un futuro donde siempre encuentres refugio en mis brazos."</p>
+                    <p class="mt-4 font-semibold">- Promesa de Futuro</p>
+                </div>
+                <div class="carousel-item">
+                    <p id="custom-quote" class="font-title text-3xl md:text-4xl italic">"Nuestro amor es la mejor historia jamás contada."</p>
+                    <div class="flex items-center justify-center">
+                        <p class="mt-4 font-semibold">- Ahunque eso ya lo sabes</p>
+                        <button id="edit-quote-btn" title="Editar frase" class="ml-2 mt-4 text-gray-500 hover:text-vino dark:hover:text-dorado">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/><path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5v11z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === CARTA PARA EL FUTURO === -->
+    <section id="letter" class="py-20 bg-rosa dark:bg-carbon-light text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="font-title text-4xl md:text-5xl font-bold text-vino dark:text-dorado mb-8">Una Carta para ti</h2>
+            <p class="max-w-2xl mx-auto mb-8">Este mensaje es para ti amor, un recordatorio de este momento y de todo lo que soñamos.</p>
+            <button id="open-letter-btn" class="bg-vino dark:bg-dorado dark:text-carbon text-white font-bold py-3 px-8 rounded-full text-lg transition-transform duration-300 hover:scale-110">
+                Abrir a las 10:10
+            </button>
+        </div>
+    </section>
+    
+    <!-- Modal para la carta -->
+    <div id="letter-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center hidden p-4">
+        <div class="bg-marfil dark:bg-carbon text-carbon dark:text-marfil p-8 rounded-lg shadow-xl max-w-lg w-full relative">
+            <button id="close-letter-modal" class="absolute top-2 right-4 text-3xl font-bold">&times;</button>
+            <h3 class="font-title text-3xl font-bold text-vino dark:text-dorado mb-4">Para Para ti:</h3>
+            <p class="text-base">Espero que estén leyendo esto con una sonrisa, de esas que nacen del corazón y guardan mil recuerdos detrás. Que hayan seguido cumpliendo sueños, enfrentando nuevos retos y creciendo juntos con el mismo amor que los unió desde el principio. Que cada día sea una oportunidad para volver a elegirse, para seguir construyendo, aprendiendo y disfrutando de la vida lado a lado.
+                Recuerden este día —la celebración de cinco años— como un recordatorio de todo lo que han logrado, de las veces que se apoyaron y de cómo el amor fue siempre el hilo que los mantuvo unidos. Que sigan cuidándose con ternura, riendo hasta el cansancio y soñando sin miedo.
+                Con todo el amor del mundo, nosotros, los que comenzaron esta historia y siguen escribiéndola con el corazón.
+</p>
+        </div>
+    </div>
+
+
+    <!-- === CIERRE / CTA === -->
+    <section id="closing" class="py-20 bg-marfil dark:bg-carbon text-center relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="font-title text-4xl md:text-5xl font-bold text-vino dark:text-dorado">Brindemos por lo que sigue</h2>
+            <p class="max-w-2xl mx-auto mt-4 mb-8 text-lg">Por todas las aventuras que nos esperan, las risas que compartiremos y el amor que seguirá creciendo.</p>
+            <a href="https://open.spotify.com/intl-es/track/0jBFqkGGFX6IWGWOctd2dk?si=368d8aabe67c4417" target="_blank" rel="noopener noreferrer" id="playlist-btn" class="bg-vino dark:bg-dorado dark:text-carbon text-white font-bold py-3 px-8 rounded-full text-lg transition-transform duration-300 hover:scale-110 inline-block">
+                Escuchar en Spotify
+            </a>
+        </div>
+    </section>
+
+    <!-- === FOOTER === -->
+    <footer class="py-8 bg-vino dark:bg-carbon-light text-marfil text-center font-body">
+        <p>Con todo mi amor, para nosotros. ❤️</p>
+        <p class="text-sm mt-2 opacity-70">Hecho con cariño | Octubre 2025</p>
+        <p class="text-sm mt-2 opacity-70">Todos los derechos reservados ©</p>
+    </footer>
+
+    <!-- === CONTROLES FLOTANTES === -->
+    <div class="fixed bottom-4 right-4 z-50 flex flex-col gap-3">
+        <!-- Música -->
+        <button id="music-btn" title="Música" class="w-12 h-12 bg-vino dark:bg-dorado text-white dark:text-carbon rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+            <svg id="music-icon-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/></svg>
+            <svg id="music-icon-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" class="hidden"><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5A1.5 1.5 0 0 1 5.5 3.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/></svg>
+        </button>
+        <!-- Audio Source: Romantic instrumental music from Pixabay -->
+        <audio id="background-music" loop src="musica/Pipe Bueno  Dueño de ti  - Video Oficial.mp3"></audio>
+
+        <!-- Dark/Light Mode -->
+        <button id="theme-toggle" title="Cambiar tema" class="w-12 h-12 bg-vino dark:bg-dorado text-white dark:text-carbon rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+            <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/></svg>
+            <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" class="hidden"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278zM4.858 1.311A7.269 7.269 0 0 0 1.025 7.71c0 4.021 3.278 7.277 7.318 7.277a7.316 7.316 0 0 0 5.205-2.162c-.337.042-.68.063-1.029.063-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286z"/></svg>
+        </button>
+        
+        <!-- Corazón Confeti -->
+        <button id="confetti-heart" title="¡Sorpresa!" class="w-12 h-12 bg-vino dark:bg-dorado text-white dark:text-carbon rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/></svg>
+        </button>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // --- CONFIGURACIÓN INICIAL ---
+    const anniversaryDate = new Date('2025-10-20T22:00:00');
+    const startDate = new Date('2020-10-20T22:00:00');
+    const customQuoteKey = 'anniversaryCustomQuote';
+    let celebrationLaunched = false;
+
+    // --- MODO CLARO/OSCURO ---
+    const themeToggle = document.getElementById('theme-toggle');
+    const sunIcon = document.getElementById('theme-icon-sun');
+    const moonIcon = document.getElementById('theme-icon-moon');
+
+    const applyTheme = (theme) => {
+        if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        }
+    };
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+        const newTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        localStorage.setItem('theme', newTheme);
+        applyTheme(newTheme);
+    });
+
+    // --- CONTADOR DE TIEMPO Y CELEBRACIÓN ---
+    const countdownContainer = document.getElementById('countdown-container');
+    const counterTitle = document.getElementById('counter-title');
+
+    function updateCounter() {
+        const now = new Date();
+
+        // Calcular siempre el tiempo transcurrido desde el inicio
+        let years = now.getFullYear() - startDate.getFullYear();
+        let months = now.getMonth() - startDate.getMonth();
+        let days = now.getDate() - startDate.getDate();
+        let hours = now.getHours() - startDate.getHours();
+        let minutes = now.getMinutes() - startDate.getMinutes();
+        let seconds = now.getSeconds() - startDate.getSeconds();
+
+        if (seconds < 0) { minutes--; seconds += 60; }
+        if (minutes < 0) { hours--; minutes += 60; }
+        if (hours < 0) { days--; hours += 24; }
+        if (days < 0) {
+            months--;
+            const daysInLastMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+            days += daysInLastMonth;
+        }
+        if (months < 0) { years--; months += 12; }
+
+        const timeUnits = [
+            { label: 'Años', value: years }, { label: 'Meses', value: months }, { label: 'Días', value: days },
+            { label: 'Horas', value: hours }, { label: 'Minutos', value: minutes }, { label: 'Segundos', value: seconds },
+        ];
+        
+        countdownContainer.innerHTML = timeUnits.map(unit => `
+            <div class="bg-rosa dark:bg-carbon-light p-4 md:p-6 rounded-lg shadow-md">
+                <p class="font-title text-4xl md:text-5xl font-bold text-vino dark:text-dorado">${String(unit.value).padStart(2, '0')}</p>
+                <p class="text-md md:text-lg mt-2">${unit.label}</p>
+            </div>
+        `).join('');
+
+        // Comprobar si hemos llegado al aniversario para lanzar la celebración
+        if (now >= anniversaryDate && !celebrationLaunched) {
+            launchAnniversaryCelebration();
+            celebrationLaunched = true;
+        }
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // --- CELEBRACIÓN DE ANIVERSARIO (CONFETI Y FUEGOS ARTIFICIALES) ---
+    function launchAnniversaryCelebration() {
+        // Confeti intenso
+        launchConfetti(true);
+
+        // Fuegos artificiales
+        const fireworkContainer = document.body;
+        const fireworksCount = 15;
+        const colors = ['#D4AF37', '#FFF8E7', '#FADDE1', '#7B1E3A'];
+
+        for (let i = 0; i < fireworksCount; i++) {
+            setTimeout(() => {
+                createFirework(fireworkContainer, colors);
+            }, i * 250); // Lanzar fuegos artificiales de forma escalonada
+        }
+    }
+
+    function createFirework(container, colors) {
+        const x = Math.random() * window.innerWidth;
+        const y = (Math.random() * window.innerHeight) / 2; // En la mitad superior de la pantalla
+        const numParticles = 40;
+
+        for (let i = 0; i < numParticles; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'firework-particle';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 150 + 50;
+            
+            const translateX = Math.cos(angle) * distance;
+            const translateY = Math.sin(angle) * distance;
+            
+            container.appendChild(particle);
+
+            // Forzar reflow para aplicar la transición
+            requestAnimationFrame(() => {
+                particle.style.transform = `translate(${translateX}px, ${translateY}px)`;
+                particle.style.opacity = '0';
+            });
+
+            // Eliminar la partícula del DOM después de la animación
+            setTimeout(() => particle.remove(), 1000);
+        }
+    }
+
+    const launchConfetti = (isCelebration = false) => {
+        if (!isCelebration && sessionStorage.getItem('confettiLaunched')) return;
+        
+        const count = isCelebration ? 200 : 100;
+        for (let i = 0; i < count; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = `${Math.random() * 100}vw`;
+            confetti.style.animationDelay = `${Math.random() * 3}s`;
+            const randomColor = ['#7B1E3A', '#FADDE1', '#D4AF37', '#FFF8E7'][Math.floor(Math.random() * 4)];
+            confetti.style.backgroundColor = randomColor;
+            confetti.style.width = `${Math.random() * 10 + 5}px`;
+            confetti.style.height = confetti.style.width;
+            if(isCelebration) {
+                confetti.style.animationDuration = `${Math.random() * 3 + 4}s`; // Caída más lenta y majestuosa
+            }
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 8000);
+        }
+        if (!isCelebration) sessionStorage.setItem('confettiLaunched', 'true');
+    };
+
+    // --- ANIMACIONES CON INTERSECTION OBSERVER ---
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    timelineItems.forEach(item => {
+        observer.observe(item);
+    });
+    
+    // --- CARRUSEL DE CITAS ---
+    const carouselItems = document.querySelectorAll('.carousel-item');
+    let currentCarouselIndex = 0;
+    function showCarouselItem(index) {
+        carouselItems.forEach((item, i) => {
+            item.classList.toggle('active', i === index);
+        });
+    }
+    setInterval(() => {
+        currentCarouselIndex = (currentCarouselIndex + 1) % carouselItems.length;
+        showCarouselItem(currentCarouselIndex);
+    }, 5000); // Cambia cada 5 segundos
+
+    // --- GALERÍA LIGHTBOX ---
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    galleryItems.forEach(item => {
+        item.addEventListener('click', () => {
+            lightboxImg.src = item.src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        });
+    });
+
+    const closeLightbox = () => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+    };
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+            closeLightbox();
+        }
+    });
+    
+    // --- CARTA PARA EL FUTURO MODAL ---
+    const openLetterBtn = document.getElementById('open-letter-btn');
+    const letterModal = document.getElementById('letter-modal');
+    const closeLetterModal = document.getElementById('close-letter-modal');
+
+    openLetterBtn.addEventListener('click', () => {
+        letterModal.classList.remove('hidden');
+    });
+
+    closeLetterModal.addEventListener('click', () => {
+        letterModal.classList.add('hidden');
+    });
+
+    // --- CONTROLES DE MÚSICA ---
+    const musicBtn = document.getElementById('music-btn');
+    const music = document.getElementById('background-music');
+    const playIcon = document.getElementById('music-icon-play');
+    const pauseIcon = document.getElementById('music-icon-pause');
+
+    musicBtn.addEventListener('click', () => {
+        if (music.paused) {
+            music.play();
+            playIcon.classList.add('hidden');
+            pauseIcon.classList.remove('hidden');
+        } else {
+            music.pause();
+            playIcon.classList.remove('hidden');
+            pauseIcon.classList.add('hidden');
+        }
+    });
+
+    // --- CONFETI MANUAL ---
+    const confettiHeart = document.getElementById('confetti-heart');
+    confettiHeart.addEventListener('click', () => launchConfetti());
+    document.getElementById('playlist-btn').addEventListener('click', () => launchConfetti());
+
+    // --- FRASE PERSONALIZABLE ---
+    const customQuote = document.getElementById('custom-quote');
+    const editQuoteBtn = document.getElementById('edit-quote-btn');
+    const savedQuote = localStorage.getItem(customQuoteKey);
+
+    if (savedQuote) {
+        customQuote.textContent = savedQuote;
+    }
+
+    editQuoteBtn.addEventListener('click', () => {
+        customQuote.contentEditable = true;
+        customQuote.focus();
+        customQuote.style.outline = '2px solid var(--dorado)';
+    });
+
+    customQuote.addEventListener('blur', () => {
+        customQuote.contentEditable = false;
+        customQuote.style.outline = 'none';
+        localStorage.setItem(customQuoteKey, customQuote.textContent);
+    });
+
+    customQuote.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            customQuote.blur();
+        }
+    });
+});
+</script>
+
+</body>
+</html>
+
